@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VALENCE — Real-Time 3D & Interactive Digital Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script type="module" crossorigin src="/assets/index-DsRUe5Mx.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-v32hlSIz.css">
+</head>
+<body>
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Preloader Curtain -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-top">
+        <span class="mono-tag">VALENCE STUDIO // BRISTOL & TOKYO</span>
+        <span class="mono-tag">REAL-TIME WEBGL</span>
+      </div>
+      <div class="preloader-center">
+        <div class="preloader-count" id="preloaderCount">000</div>
+        <div class="preloader-bar-wrap">
+          <div class="preloader-bar" id="preloaderBar"></div>
+        </div>
+      </div>
+      <div class="preloader-bottom">
+        <span class="mono-tag">INITIALIZING SHADERS</span>
+        <span class="mono-tag" id="preloaderStatus">LOADING ASSETS...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kinetic Page Transition Curtain -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="mono-tag curtain-kicker" id="curtainKicker">00 // STUDIO</span>
+      <div class="curtain-title" id="curtainTitle">VALENCE</div>
+    </div>
+  </div>
+
+  <!-- Persistent Fixed Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="#/" class="brand-logo magnetic" data-route="home" data-cursor="HOME">
+      <span class="brand-dot"></span>
+      <span>VALENCE</span>
+    </a>
+
+    <nav class="header-nav-pill" aria-label="Primary navigation">
+      <a href="#/" class="nav-pill-link active" data-route="home">Home</a>
+      <a href="#/about" class="nav-pill-link" data-route="about">About Us</a>
+      <a href="#/solutions" class="nav-pill-link" data-route="solutions">Solutions</a>
+      <a href="#/software" class="nav-pill-link" data-route="software">Software</a>
+      <a href="#/vr-lab" class="nav-pill-link" data-route="vr-lab">✦ VR Lab</a>
+      <a href="#/industries" class="nav-pill-link" data-route="industries">Industries</a>
+      <a href="#/clients" class="nav-pill-link" data-route="clients">Clients</a>
+      <a href="#/implementation" class="nav-pill-link" data-route="implementation">Implementation</a>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        class="pill-btn audio-btn magnetic"
+        id="audioToggle"
+        aria-label="Toggle ambient audio"
+        data-cursor="SOUND"
+      >
+        <span class="audio-bars" id="audioBars">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span class="audio-text" id="audioText">SOUND OFF</span>
+      </button>
+
+      <a
+        href="#/contact"
+        class="pill-btn cta-pill magnetic"
+        id="letsTalkBtn"
+        data-route="contact"
+        data-cursor="HELLO"
+      >
+        <span>Contact Us</span>
+        <span class="pill-arrow">↗</span>
+      </a>
+
+      <button
+        class="pill-btn menu-btn magnetic"
+        id="menuToggle"
+        aria-expanded="false"
+        data-cursor="MENU"
+      >
+        <span class="menu-btn-text" id="menuBtnText">MENU</span>
+        <span class="menu-dots"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Navigation Overlay -->
+  <nav class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-overlay-bg"></div>
+    <div class="menu-overlay-content">
+      <div class="menu-col-left">
+        <span class="mono-tag menu-kicker">// PAGES</span>
+        <ul class="menu-links menu-links-grid">
+          <li><a href="#/" class="menu-link" data-route="home"><span class="menu-num">01</span><span class="menu-word">Home</span></a></li>
+          <li><a href="#/about" class="menu-link" data-route="about"><span class="menu-num">02</span><span class="menu-word">About Us</span></a></li>
+          <li><a href="#/solutions" class="menu-link" data-route="solutions"><span class="menu-num">03</span><span class="menu-word">Solutions</span></a></li>
+          <li><a href="#/software" class="menu-link" data-route="software"><span class="menu-num">04</span><span class="menu-word">Software</span></a></li>
+          <li><a href="#/vr-lab" class="menu-link" data-route="vr-lab"><span class="menu-num">05</span><span class="menu-word">VR Lab</span></a></li>
+          <li><a href="#/industries" class="menu-link" data-route="industries"><span class="menu-num">06</span><span class="menu-word">Industries</span></a></li>
+          <li><a href="#/clients" class="menu-link" data-route="clients"><span class="menu-num">07</span><span class="menu-word">Clients</span></a></li>
+          <li><a href="#/implementation" class="menu-link" data-route="implementation"><span class="menu-num">08</span><span class="menu-word">Implementation</span></a></li>
+          <li><a href="#/contact" class="menu-link" data-route="contact"><span class="menu-num">09</span><span class="menu-word">Contact Us</span></a></li>
+        </ul>
+      </div>
+
+      <div class="menu-col-right">
+        <div class="menu-info-block">
+          <span class="mono-tag">NEW BUSINESS</span>
+          <a href="mailto:hello@valence.studio" class="menu-email">hello@valence.studio</a>
+        </div>
+        <div class="menu-info-block">
+          <span class="mono-tag">STUDIO COORDINATES</span>
+          <p class="menu-address">
+            Suite 4, Harbourside Studio<br />
+            Bristol BS1 5DB, United Kingdom<br />
+            51.4545° N, 2.5879° W
+          </p>
+        </div>
+        <div class="menu-info-block">
+          <span class="mono-tag">SOCIALS</span>
+          <div class="menu-socials">
+            <a href="#contact" class="social-chip">X / Twitter</a>
+            <a href="#contact" class="social-chip">Instagram</a>
+            <a href="#contact" class="social-chip">LinkedIn</a>
+            <a href="#contact" class="social-chip">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Live WebGL Background Canvas for Hero -->
+  <canvas id="heroCanvas" class="hero-canvas"></canvas>
+
+  <main id="smoothWrapper">
+    <div id="pageView" class="page-view" hidden></div>
+    <div id="homeView">
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="hero-backdrop-grid" aria-hidden="true"></div>
+      <div class="hero-aura-orb" aria-hidden="true"></div>
+      <div class="hero-vr-reticle" aria-hidden="true"></div>
+
+      <div class="hero-grid">
+        <div class="hero-meta-top">
+          <span class="mono-tag hero-status-badge">
+            <i class="status-pulse"></i>
+            REAL-TIME WEBGL &amp; SPATIAL XR STUDIO
+          </span>
+          <span class="mono-tag reveal-fade" id="heroCoords">X: 0.00 / Y: 0.00</span>
+        </div>
+
+        <div class="hero-headline-wrap">
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">We build</span></span>
+            <span class="line-mask"><span class="line-inner accent-italic">living</span></span>
+            <span class="line-mask"><span class="line-inner">digital worlds</span></span>
+          </h1>
+          <p class="hero-subcopy">
+            An award-winning creative studio blending real-time 3D, custom shaders,
+            and kinetic storytelling to craft unforgettable web experiences.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#/solutions" class="hero-btn-primary magnetic" data-route="solutions" data-cursor="EXPLORE">
+              <span>Explore Solutions</span>
+              <span>↗</span>
+            </a>
+            <a href="#/vr-lab" class="hero-btn-secondary magnetic" data-route="vr-lab" data-cursor="3D LAB">
+              <span>◈ Enter 3D VR Lab</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive VR Headset Hover Hotspot -> 4 Video Options -->
+        <div class="vr-hotspot-zone" id="vrHotspotZone" data-cursor="VR DEMOS">
+          <span class="vr-hover-hint mono-tag">✦ HOVER HEADSET FOR VR DEMOS</span>
+          <div class="vr-video-menu" id="vrVideoMenu">
+            <span class="vr-menu-label mono-tag">VR TRAINING // SELECT MODULE</span>
+            <button
+              type="button"
+              class="vr-video-pill"
+              data-video-id="VizQzKjzUHk"
+              data-video-title="1. Fire Safety Drill"
+              data-cursor="PLAY"
+            >
+              <span class="vr-pill-num">01</span>
+              <span class="vr-pill-name">Fire Safety Drill</span>
+              <span class="vr-pill-play">▶</span>
+            </button>
+            <button
+              type="button"
+              class="vr-video-pill"
+              data-video-id=""
+              data-video-title="2. Example"
+              data-cursor="PLAY"
+            >
+              <span class="vr-pill-num">02</span>
+              <span class="vr-pill-name">Example</span>
+              <span class="vr-pill-play">▶</span>
+            </button>
+            <button
+              type="button"
+              class="vr-video-pill"
+              data-video-id=""
+              data-video-title="3. Example 2"
+              data-cursor="PLAY"
+            >
+              <span class="vr-pill-num">03</span>
+              <span class="vr-pill-name">Example 2</span>
+              <span class="vr-pill-play">▶</span>
+            </button>
+            <button
+              type="button"
+              class="vr-video-pill"
+              data-video-id=""
+              data-video-title="4. Example 3"
+              data-cursor="PLAY"
+            >
+              <span class="vr-pill-num">04</span>
+              <span class="vr-pill-name">Example 3</span>
+              <span class="vr-pill-play">▶</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-mini-metrics">
+            <div class="hero-metric-item">
+              <strong>18×</strong>
+              <span class="mono-tag">AWWWARDS SOTD</span>
+            </div>
+            <div class="hero-metric-item">
+              <strong>120 FPS</strong>
+              <span class="mono-tag">WEBGL ENGINE</span>
+            </div>
+            <div class="hero-metric-item">
+              <strong>DOJO 2.0</strong>
+              <span class="mono-tag">SPATIAL SUITE</span>
+            </div>
+          </div>
+          <a href="#projects" class="scroll-cue magnetic" data-cursor="SCROLL">
+            <span class="scroll-circle">↓</span>
+            <span class="mono-tag">SCROLL TO EXPLORE</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT & CAPABILITIES SECTION -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="section-header-row">
+          <span class="mono-tag">( 01 ) — WHO WE ARE</span>
+          <span class="mono-tag">STRATEGY • CREATIVE • TECH • PRODUCTION</span>
+        </div>
+
+        <div class="about-statement">
+          <h2 class="kinetic-statement" data-reveal>
+            We don't just design websites — we engineer
+            <span class="highlight-cobalt">interactive emotions</span>
+            that blur the line between cinema, gaming, and the open web.
+          </h2>
+        </div>
+
+        <!-- 3D Fanned & Flipping 6-Card Deck -->
+        <div class="deck-wrapper" id="capabilityDeck">
+          <div class="deck-stage" id="deckStage">
+            <!-- Card 01 -->
+            <article class="deck-card" data-index="0" data-cursor="FLIP">
+              <div class="deck-card-inner">
+                <div class="deck-face deck-back">
+                  <span class="deck-corner top-left">01</span>
+                  <div class="deck-emblem">
+                    <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                      <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 4"/>
+                      <polygon points="40,14 62,27 62,53 40,66 18,53 18,27" stroke="currentColor" stroke-width="1.6"/>
+                      <polyline points="18,27 40,40 62,27" stroke="currentColor" stroke-width="1.4"/>
+                      <line x1="40" y1="40" x2="40" y2="66" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
+                  </div>
+                  <span class="deck-corner bottom-right">01</span>
+                </div>
+                <div class="deck-face deck-front">
+                  <div class="deck-front-top">
+                    <span class="deck-num-badge">01</span>
+                    <span class="deck-stage-pill">AR/VR</span>
+                  </div>
+                  <h3>AR/VR Development</h3>
+                  <p>
+                    Custom virtual and augmented reality environments for operator onboarding,
+                    safety drills, assembly guidance, and equipment familiarization.
+                  </p>
+                  <div class="deck-front-foot">
+                    <span class="mono-tag">VALENCE // 01</span>
+                    <span class="deck-pulse"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 02 -->
+            <article class="deck-card" data-index="1" data-cursor="FLIP">
+              <div class="deck-card-inner">
+                <div class="deck-face deck-back">
+                  <span class="deck-corner top-left">02</span>
+                  <div class="deck-emblem">
+                    <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                      <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 4"/>
+                      <polygon points="40,14 62,27 62,53 40,66 18,53 18,27" stroke="currentColor" stroke-width="1.6"/>
+                      <polyline points="18,27 40,40 62,27" stroke="currentColor" stroke-width="1.4"/>
+                      <line x1="40" y1="40" x2="40" y2="66" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
+                  </div>
+                  <span class="deck-corner bottom-right">02</span>
+                </div>
+                <div class="deck-face deck-front">
+                  <div class="deck-front-top">
+                    <span class="deck-num-badge">02</span>
+                    <span class="deck-stage-pill">AI Vision</span>
+                  </div>
+                  <h3>AI Vision &amp; Automation Solutions</h3>
+                  <p>
+                    Computer vision systems engineered for high-speed quality inspection,
+                    surface defect detection, component verification, and automated sorting.
+                  </p>
+                  <div class="deck-front-foot">
+                    <span class="mono-tag">VALENCE // 02</span>
+                    <span class="deck-pulse"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 03 -->
+            <article class="deck-card" data-index="2" data-cursor="FLIP">
+              <div class="deck-card-inner">
+                <div class="deck-face deck-back">
+                  <span class="deck-corner top-left">03</span>
+                  <div class="deck-emblem">
+                    <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                      <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 4"/>
+                      <polygon points="40,14 62,27 62,53 40,66 18,53 18,27" stroke="currentColor" stroke-width="1.6"/>
+                      <polyline points="18,27 40,40 62,27" stroke="currentColor" stroke-width="1.4"/>
+                      <line x1="40" y1="40" x2="40" y2="66" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
+                  </div>
+                  <span class="deck-corner bottom-right">03</span>
+                </div>
+                <div class="deck-face deck-front">
+                  <div class="deck-front-top">
+                    <span class="deck-num-badge">03</span>
+                    <span class="deck-stage-pill">Robotics</span>
+                  </div>
+                  <h3>Robotic Arm Automation</h3>
+                  <p>
+                    End-to-end robotic arm integration, cell programming, machine tending,
+                    and monitoring systems for repeatable high-throughput manufacturing.
+                  </p>
+                  <div class="deck-front-foot">
+                    <span class="mono-tag">VALENCE // 03</span>
+                    <span class="deck-pulse"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 04 -->
+            <article class="deck-card" data-index="3" data-cursor="FLIP">
+              <div class="deck-card-inner">
+                <div class="deck-face deck-back">
+                  <span class="deck-corner top-left">04</span>
+                  <div class="deck-emblem">
+                    <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                      <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 4"/>
+                      <polygon points="40,14 62,27 62,53 40,66 18,53 18,27" stroke="currentColor" stroke-width="1.6"/>
+                      <polyline points="18,27 40,40 62,27" stroke="currentColor" stroke-width="1.4"/>
+                      <line x1="40" y1="40" x2="40" y2="66" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
+                  </div>
+                  <span class="deck-corner bottom-right">04</span>
+                </div>
+                <div class="deck-face deck-front">
+                  <div class="deck-front-top">
+                    <span class="deck-num-badge">04</span>
+                    <span class="deck-stage-pill">IoT</span>
+                  </div>
+                  <h3>IoT &amp; Automation Solutions</h3>
+                  <p>
+                    Industrial IoT architectures connecting PLCs, sensors, energy meters,
+                    and legacy machines into live operational dashboards.
+                  </p>
+                  <div class="deck-front-foot">
+                    <span class="mono-tag">VALENCE // 04</span>
+                    <span class="deck-pulse"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 05 -->
+            <article class="deck-card" data-index="4" data-cursor="FLIP">
+              <div class="deck-card-inner">
+                <div class="deck-face deck-back">
+                  <span class="deck-corner top-left">05</span>
+                  <div class="deck-emblem">
+                    <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                      <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 4"/>
+                      <polygon points="40,14 62,27 62,53 40,66 18,53 18,27" stroke="currentColor" stroke-width="1.6"/>
+                      <polyline points="18,27 40,40 62,27" stroke="currentColor" stroke-width="1.4"/>
+                      <line x1="40" y1="40" x2="40" y2="66" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
+                  </div>
+                  <span class="deck-corner bottom-right">05</span>
+                </div>
+                <div class="deck-face deck-front">
+                  <div class="deck-front-top">
+                    <span class="deck-num-badge">05</span>
+                    <span class="deck-stage-pill">CNC</span>
+                  </div>
+                  <h3>CNC Machines &amp; Automation</h3>
+                  <p>
+                    Comprehensive CNC ecosystem combining virtual CNC machine simulators,
+                    automated loading, and machining performance monitoring.
+                  </p>
+                  <div class="deck-front-foot">
+                    <span class="mono-tag">VALENCE // 05</span>
+                    <span class="deck-pulse"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 06 -->
+            <article class="deck-card" data-index="5" data-cursor="FLIP">
+              <div class="deck-card-inner">
+                <div class="deck-face deck-back">
+                  <span class="deck-corner top-left">06</span>
+                  <div class="deck-emblem">
+                    <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                      <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="2 4"/>
+                      <polygon points="40,14 62,27 62,53 40,66 18,53 18,27" stroke="currentColor" stroke-width="1.6"/>
+                      <polyline points="18,27 40,40 62,27" stroke="currentColor" stroke-width="1.4"/>
+                      <line x1="40" y1="40" x2="40" y2="66" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
+                  </div>
+                  <span class="deck-corner bottom-right">06</span>
+                </div>
+                <div class="deck-face deck-front">
+                  <div class="deck-front-top">
+                    <span class="deck-num-badge">06</span>
+                    <span class="deck-stage-pill">Software</span>
+                  </div>
+                  <h3>Custom Software Solutions</h3>
+                  <p>
+                    Bespoke web, desktop, and shop-floor software engineered to digitize
+                    unique manufacturing workflows and plant operations.
+                  </p>
+                  <div class="deck-front-foot">
+                    <span class="mono-tag">VALENCE // 06</span>
+                    <span class="deck-pulse"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="deck-actions">
+            <button class="deck-replay-btn magnetic" id="replayDeckBtn" data-cursor="REPLAY">
+              <span>↻ Replay Card Sequence</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Accolades Strip -->
+        <div class="awards-strip">
+          <div class="award-item">
+            <span class="award-num">18×</span>
+            <span class="mono-tag">AWWWARDS SOTD</span>
+          </div>
+          <div class="award-item">
+            <span class="award-num">12×</span>
+            <span class="mono-tag">FWA OF THE DAY</span>
+          </div>
+          <div class="award-item">
+            <span class="award-num">04×</span>
+            <span class="mono-tag">WEBBY HONORS</span>
+          </div>
+          <div class="award-item">
+            <span class="award-num">02×</span>
+            <span class="mono-tag">SITE OF THE YEAR</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED PROJECTS SHOWCASE -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <div class="section-header-row">
+          <span class="mono-tag">( 02 ) — SELECTED WORKS</span>
+          <span class="mono-tag">2023 — 2026 ARCHIVE</span>
+        </div>
+
+        <div class="projects-intro">
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="projects-desc">
+            Crafted for visionary brands, cultural institutions, and frontier tech teams.
+            Select any case study to inspect the build.
+          </p>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated & enhanced via JS for interactive case studies -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.5 CODE-TO-REALITY PIPELINE (LIGHT THEME) -->
+    <section class="ctr-section" id="code-to-reality">
+      <div class="container">
+        <div class="section-header-row">
+          <span class="mono-tag">( 03 ) — CODE-TO-REALITY</span>
+          <span class="mono-tag">LIVE COMPILATION • DOJO 2.0 SOFTWARE</span>
+        </div>
+
+        <div class="ctr-header">
+          <h2 class="section-title">From Code to Dojo 2.0</h2>
+          <p class="projects-desc">
+            Watch the codebase write itself live across modular files while Dojo 2.0
+            compiles and mounts in real time. Select any file to inspect its source.
+          </p>
+        </div>
+
+        <div class="ctr-pipeline">
+          <!-- Left: Read-Only Live Code Editor with File Explorer -->
+          <div class="ctr-panel ctr-editor">
+            <div class="ctr-topbar">
+              <div class="ctr-dots"><i></i><i></i><i></i></div>
+              <div class="ctr-tabs" id="ctrTabs">
+                <button type="button" class="ctr-tab active" data-file="0">dojo_shell.ts</button>
+                <button type="button" class="ctr-tab" data-file="1">telemetry_grid.tsx</button>
+                <button type="button" class="ctr-tab" data-file="2">shader_canvas.glsl</button>
+                <button type="button" class="ctr-tab" data-file="3">ai_copilot.ts</button>
+              </div>
+              <span class="ctr-live-pill"><i class="ctr-live-dot"></i> READ-ONLY</span>
+            </div>
+
+            <div class="ctr-editor-workspace">
+              <aside class="ctr-sidebar" aria-label="Project files">
+                <div class="ctr-sidebar-title">DOJO-2.0 / SRC</div>
+                <button type="button" class="ctr-file-item active" data-file="0">
+                  <span class="file-ext ts">TS</span> dojo_shell.ts
+                </button>
+                <button type="button" class="ctr-file-item" data-file="1">
+                  <span class="file-ext tsx">TX</span> telemetry_grid.tsx
+                </button>
+                <button type="button" class="ctr-file-item" data-file="2">
+                  <span class="file-ext glsl">GL</span> shader_canvas.glsl
+                </button>
+                <button type="button" class="ctr-file-item" data-file="3">
+                  <span class="file-ext ts">TS</span> ai_copilot.ts
+                </button>
+              </aside>
+
+              <div class="ctr-code-body" id="ctrCodeBody"></div>
+            </div>
+
+            <div class="ctr-bottombar">
+              <span class="mono-tag" id="ctrStageStatus">Building 1/4: Dojo 2.0 Shell</span>
+              <span class="mono-tag" id="ctrTypingIndicator">TYPING LIVE • UTF-8</span>
+            </div>
+          </div>
+
+          <!-- Center: Animated Data Stream Bridge -->
+          <div class="ctr-bridge" aria-hidden="true">
+            <div class="ctr-bridge-line">
+              <span class="ctr-pulse-dot"></span>
+            </div>
+            <span class="ctr-bridge-label">LIVE BUILD</span>
+          </div>
+
+          <!-- Right: Dojo 2.0 Software Live Build Output -->
+          <div class="ctr-panel ctr-viewport">
+            <div class="ctr-topbar">
+              <div class="ctr-vp-title">
+                <span class="ctr-live-dot"></span>
+                <span class="mono-tag">DOJO 2.0 // LIVE RUNTIME</span>
+              </div>
+              <div class="ctr-vp-stats">
+                <span class="mono-tag" id="ctrMeshStat">MODULES: 1/4</span>
+                <button type="button" class="ctr-replay-mini" id="ctrReplayBtn">↻ REBUILD</button>
+              </div>
+            </div>
+
+            <div class="dojo-app-wrap" id="dojoAppWrap">
+              <!-- Progressively mounted Dojo 2.0 Software UI -->
+              <div class="dojo-shell" id="dojoStage1">
+                <div class="dojo-nav">
+                  <div class="dojo-brand">
+                    <span class="dojo-logo-mark">D2</span>
+                    <span>Dojo 2.0</span>
+                    <span class="dojo-ver">v2.0.4</span>
+                  </div>
+                  <div class="dojo-status-pill">● ENGINE ONLINE</div>
+                </div>
+                <div class="dojo-main-grid">
+                  <div class="dojo-side-rail">
+                    <span class="rail-item active">Overview</span>
+                    <span class="rail-item">Pipelines</span>
+                    <span class="rail-item">Telemetry</span>
+                    <span class="rail-item">Copilot</span>
+                  </div>
+                  <div class="dojo-workspace">
+                    <div class="dojo-kpis" id="dojoStage2">
+                      <div class="dojo-kpi">
+                        <span class="kpi-label">ACTIVE NODES</span>
+                        <strong class="kpi-val" id="dojoNodeVal">1,284</strong>
+                      </div>
+                      <div class="dojo-kpi">
+                        <span class="kpi-label">LATENCY</span>
+                        <strong class="kpi-val">4.2 ms</strong>
+                      </div>
+                      <div class="dojo-kpi">
+                        <span class="kpi-label">THROUGHPUT</span>
+                        <strong class="kpi-val">99.98%</strong>
+                      </div>
+                    </div>
+
+                    <div class="dojo-mid-row" id="dojoStage3">
+                      <div class="dojo-chart-card">
+                        <div class="dojo-card-head">
+                          <span>REAL-TIME PIPELINE LOAD</span>
+                          <span class="mono-tag">120 HZ</span>
+                        </div>
+                        <div class="dojo-bars" id="dojoBars">
+                          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                      </div>
+                      <div class="dojo-console-card">
+                        <div class="dojo-card-head">
+                          <span>BUILD STREAM</span>
+                        </div>
+                        <div class="dojo-logs" id="dojoLogs"></div>
+                      </div>
+                    </div>
+
+                    <div class="dojo-copilot-bar" id="dojoStage4">
+                      <span class="copilot-badge">AI COPILOT</span>
+                      <span class="copilot-msg">Dojo 2.0 runtime verified — all 4 modules synced.</span>
+                      <span class="copilot-cmd">⌘K</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ctr-stage-bar">
+              <button type="button" class="ctr-stage-btn active" data-stage="1">01. Shell</button>
+              <button type="button" class="ctr-stage-btn" data-stage="2">02. Metrics</button>
+              <button type="button" class="ctr-stage-btn" data-stage="3">03. Pipeline</button>
+              <button type="button" class="ctr-stage-btn" data-stage="4">04. Dojo 2.0</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. R&D LABS PLAYGROUND (DARK CONTRAST) -->
+    <section class="labs-section" id="labs">
+      <div class="labs-canvas-wrap">
+        <canvas id="labsCanvas"></canvas>
+      </div>
+
+      <div class="container labs-overlay">
+        <div class="section-header-row light">
+          <span class="mono-tag">( 03 ) — VALENCE LABS</span>
+          <span class="mono-tag">INTERACTIVE R&amp;D SANDBOX</span>
+        </div>
+
+        <div class="labs-content">
+          <div class="labs-left">
+            <h2 class="labs-title">Experimental<br />Playground</h2>
+            <p class="labs-desc">
+              Where we stress-test custom GLSL shaders, GPU particle attractors, and
+              reactive geometry. Move your cursor across the canvas or switch modes below.
+            </p>
+
+            <div class="labs-controls" role="tablist" aria-label="Labs shader modes">
+              <button class="lab-mode-btn active" data-mode="0">
+                <span class="mono-tag">01</span>
+                <span>Chromatic Forcefield</span>
+              </button>
+              <button class="lab-mode-btn" data-mode="1">
+                <span class="mono-tag">02</span>
+                <span>Kinetic Lattice</span>
+              </button>
+              <button class="lab-mode-btn" data-mode="2">
+                <span class="mono-tag">03</span>
+                <span>Orbital Singularity</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="labs-telemetry">
+            <div class="telemetry-row">
+              <span class="mono-tag">RENDERER</span>
+              <span class="mono-tag">WEBGL 2.0 / THREE.JS</span>
+            </div>
+            <div class="telemetry-row">
+              <span class="mono-tag">PARTICLES</span>
+              <span class="mono-tag" id="labParticleCount">2,400 POINTS</span>
+            </div>
+            <div class="telemetry-row">
+              <span class="mono-tag">POINTER VELOCITY</span>
+              <span class="mono-tag" id="labVelocity">0.00 px/f</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HIGH-CONTRAST FOOTER & CTA -->
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="footer-top">
+          <span class="mono-tag">( 04 ) — START A PROJECT</span>
+          <span class="mono-tag">AVAILABLE FOR Q1 / Q2</span>
+        </div>
+
+        <div class="footer-cta-block">
+          <h2 class="footer-mega-title">
+            Is Your Big Idea<br />
+            Ready to Go <span class="accent-italic">Wild?</span>
+          </h2>
+          <div class="footer-cta-actions">
+            <button class="mega-cta-btn magnetic" id="footerContactBtn" data-cursor="LET'S GO">
+              <span>Let's Work Together</span>
+              <span class="mega-arrow">↗</span>
+            </button>
+            <button class="copy-email-btn magnetic" id="copyEmailBtn" data-cursor="COPY">
+              <span class="mono-tag">OR COPY EMAIL:</span>
+              <span class="email-label" id="copyEmailLabel">hello@valence.studio</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-grid">
+          <div class="footer-col">
+            <span class="mono-tag">BRISTOL STUDIO</span>
+            <p>Suite 4, Harbourside<br />Bristol BS1 5DB, UK</p>
+          </div>
+          <div class="footer-col">
+            <span class="mono-tag">TOKYO SATELLITE</span>
+            <p>Shibuya-ku, Jingumae<br />Tokyo 150-0001, JP</p>
+          </div>
+          <div class="footer-col">
+            <span class="mono-tag">CONNECT</span>
+            <div class="footer-links">
+              <a href="#hero">X / Twitter</a>
+              <a href="#hero">Instagram</a>
+              <a href="#hero">LinkedIn</a>
+              <a href="#hero">Awwwards</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <span class="mono-tag">DISPATCH</span>
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" placeholder="your@email.com" required aria-label="Email address" />
+              <button type="submit" aria-label="Subscribe">→</button>
+            </form>
+            <span class="newsletter-msg mono-tag" id="newsletterMsg"></span>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span class="mono-tag">© 2026 VALENCE STUDIO LTD. ALL RIGHTS RESERVED.</span>
+          <span class="mono-tag">CRAFTED WITH REAL-TIME WEBGL</span>
+        </div>
+      </div>
+    </footer>
+    </div>
+  </main>
+
+  <!-- Case Study Drawer Modal -->
+  <div class="modal-backdrop" id="caseModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close magnetic" id="closeCaseModal" data-cursor="CLOSE">✕</button>
+      <div class="modal-body" id="caseModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Contact Inquiry Drawer -->
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <div class="modal-panel contact-panel">
+      <button class="modal-close magnetic" id="closeContactModal" data-cursor="CLOSE">✕</button>
+      <span class="mono-tag">// NEW PROJECT INQUIRY</span>
+      <h2 class="contact-modal-title">Tell us about your vision.</h2>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <label class="mono-tag" for="cName">YOUR NAME</label>
+          <input id="cName" type="text" placeholder="Alex Mercer" required />
+        </div>
+        <div class="form-row">
+          <label class="mono-tag" for="cEmail">EMAIL ADDRESS</label>
+          <input id="cEmail" type="email" placeholder="alex@company.com" required />
+        </div>
+        <div class="form-row">
+          <label class="mono-tag">SCOPE OF WORK</label>
+          <div class="scope-chips" id="scopeChips">
+            <button type="button" class="scope-chip active">WebGL Experience</button>
+            <button type="button" class="scope-chip">3D Product Launch</button>
+            <button type="button" class="scope-chip">Brand Platform</button>
+            <button type="button" class="scope-chip">R&amp;D Prototype</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="mono-tag" for="cBrief">PROJECT BRIEF</label>
+          <textarea id="cBrief" rows="3" placeholder="Timeline, goals, and anything wild you want to build..." required></textarea>
+        </div>
+        <button type="submit" class="mega-cta-btn submit-btn">
+          <span>Send Transmission</span>
+          <span class="mega-arrow">↗</span>
+        </button>
+        <p class="form-feedback mono-tag" id="contactFeedback"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- VR Demo Video Player Modal -->
+  <div class="modal-backdrop video-backdrop" id="videoModal" aria-hidden="true">
+    <div class="video-modal-panel">
+      <div class="video-modal-head">
+        <span class="mono-tag" id="videoModalTitle">01 // FIRE SAFETY DRILL</span>
+        <button class="modal-close magnetic" id="closeVideoModal" data-cursor="CLOSE">✕</button>
+      </div>
+      <div class="video-frame-wrap" id="videoFrameWrap"></div>
+    </div>
+  </div>
+
+</body>
+</html>
