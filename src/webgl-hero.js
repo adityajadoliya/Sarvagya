@@ -474,11 +474,73 @@ export function initHeroWebGL(canvas) {
   const particles = new THREE.Points(particleGeo, particleMat);
   scene.add(particles);
 
-  // Pointer & Scroll state
+  // Pointer, Raycaster & Scroll state
   const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+  const raycaster = new THREE.Raycaster();
+  const pointerNDC = new THREE.Vector2(-99, -99);
+  const vrHotspotZone = document.getElementById('vrHotspotZone');
+  const vrVideoMenu = document.getElementById('vrVideoMenu');
+  const cursorRing = document.getElementById('cursorRing');
+  const cursorLabel = document.getElementById('cursorLabel');
+
+  let isHoveringHeadset = false;
+  let isHoveringMenu = false;
+  let closeTimer = null;
+
+  const syncMenuState = () => {
+    if (!vrHotspotZone) return;
+    if (isHoveringHeadset || isHoveringMenu) {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      vrHotspotZone.classList.add('open');
+    } else if (!closeTimer) {
+      closeTimer = setTimeout(() => {
+        vrHotspotZone.classList.remove('open');
+        closeTimer = null;
+      }, 140);
+    }
+  };
+
+  if (vrVideoMenu) {
+    vrVideoMenu.addEventListener('pointerenter', () => {
+      isHoveringMenu = true;
+      syncMenuState();
+    });
+    vrVideoMenu.addEventListener('pointerleave', () => {
+      isHoveringMenu = false;
+      syncMenuState();
+    });
+  }
+
   window.addEventListener('pointermove', (e) => {
     pointer.targetX = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.targetY = -(e.clientY / window.innerHeight) * 2 + 1;
+    pointerNDC.set(pointer.targetX, pointer.targetY);
+
+    if (canvas.style.display !== 'none' && parseFloat(canvas.style.opacity || '1') > 0.05) {
+      raycaster.setFromCamera(pointerNDC, camera);
+      const hits = raycaster.intersectObject(vrHeadset, true);
+      const hitHeadset = hits.length > 0;
+
+      if (hitHeadset !== isHoveringHeadset) {
+        isHoveringHeadset = hitHeadset;
+        syncMenuState();
+
+        if (cursorRing && cursorLabel && !isHoveringMenu) {
+          if (hitHeadset) {
+            cursorLabel.textContent = 'VR DEMOS';
+            cursorRing.classList.add('active');
+          } else {
+            cursorRing.classList.remove('active');
+          }
+        }
+      }
+    } else if (isHoveringHeadset) {
+      isHoveringHeadset = false;
+      syncMenuState();
+    }
   });
 
   const reticleEl = document.querySelector('.hero-vr-reticle');

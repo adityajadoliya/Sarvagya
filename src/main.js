@@ -1,4 +1,5 @@
 import { initHeroWebGL } from './webgl-hero.js';
+import { initScrollRibbon } from './scroll-ribbon.js';
 import { initLabsWebGL } from './webgl-labs.js';
 import { initCodeToReality } from './code-to-reality.js';
 import { PAGE_ROUTES, renderPageHTML, mountPageEnhancements } from './pages.js';
@@ -142,6 +143,7 @@ const heroCanvas = document.getElementById('heroCanvas');
 if (heroCanvas) {
   initHeroWebGL(heroCanvas);
 }
+initScrollRibbon();
 
 const labsCanvas = document.getElementById('labsCanvas');
 const labVelocity = document.getElementById('labVelocity');

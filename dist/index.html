@@ -10,8 +10,8 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <script type="module" crossorigin src="/assets/index-CU7oM6zj.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-wDrrrADn.css">
+  <script type="module" crossorigin src="/assets/index-Dgr57N3h.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CYMyWGUf.css">
 </head>
 <body>
   <!-- Custom Magnetic Cursor -->
@@ -150,6 +150,17 @@
   <main id="smoothWrapper">
     <div id="pageView" class="page-view" hidden></div>
     <div id="homeView">
+    <svg class="scroll-ribbon-svg" id="scrollRibbonSvg" aria-hidden="true">
+      <defs>
+        <linearGradient id="scrollRibbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2341ff" />
+          <stop offset="50%" stop-color="#3b5bfd" />
+          <stop offset="78%" stop-color="#0ea5e9" />
+          <stop offset="100%" stop-color="#22d3ee" />
+        </linearGradient>
+      </defs>
+      <path id="scrollRibbonPath" fill="none" stroke="url(#scrollRibbonGrad)" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
     <!-- 1. HERO SECTION -->
     <section class="hero-section" id="hero">
       <div class="hero-backdrop-grid" aria-hidden="true"></div>
@@ -189,7 +200,7 @@
         </div>
 
         <!-- Interactive VR Headset Hover Hotspot -> 4 Video Options -->
-        <div class="vr-hotspot-zone" id="vrHotspotZone" data-cursor="VR DEMOS">
+        <div class="vr-hotspot-zone" id="vrHotspotZone">
           <span class="vr-hover-hint mono-tag">✦ HOVER HEADSET FOR VR DEMOS</span>
           <div class="vr-video-menu" id="vrVideoMenu">
             <span class="vr-menu-label mono-tag">VR TRAINING // SELECT MODULE</span>
