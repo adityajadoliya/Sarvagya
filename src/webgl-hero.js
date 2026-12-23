@@ -481,12 +481,43 @@ export function initHeroWebGL(canvas) {
     pointer.targetY = -(e.clientY / window.innerHeight) * 2 + 1;
   });
 
+  const reticleEl = document.querySelector('.hero-vr-reticle');
+  let desktopOffsetX = 3.1;
+  let desktopOffsetY = camera.position.y;
+  let desktopScale = 0.88;
+
+  const updateHeroAlignment = () => {
+    const isDesktop = window.innerWidth > 900;
+    if (!isDesktop || !reticleEl) {
+      desktopOffsetX = 0;
+      desktopOffsetY = 0;
+      desktopScale = 0.72;
+      return;
+    }
+
+    const rect = reticleEl.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + window.scrollY + rect.height * 0.5;
+      const ndcX = (cx / window.innerWidth) * 2 - 1;
+      const ndcY = -(cy / window.innerHeight) * 2 + 1;
+      const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
+      const halfW = halfH * camera.aspect;
+
+      desktopOffsetX = ndcX * halfW;
+      desktopOffsetY = camera.position.y + ndcY * halfH;
+      desktopScale = Math.min(0.88, (rect.width / 460) * 0.88);
+    }
+  };
+
   const onResize = () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    updateHeroAlignment();
   };
   window.addEventListener('resize', onResize);
+  updateHeroAlignment();
 
   const clock = new THREE.Clock();
 
@@ -505,11 +536,12 @@ export function initHeroWebGL(canvas) {
     pointer.y += (pointer.targetY - pointer.y) * 0.06;
 
     const isDesktop = window.innerWidth > 900;
-    const desktopOffset = isDesktop ? 2.15 : 0;
-    const baseScale = isDesktop ? 0.96 : 0.72;
+    const offsetX = isDesktop ? desktopOffsetX : 0;
+    const offsetY = isDesktop ? desktopOffsetY : 0;
+    const baseScale = isDesktop ? desktopScale : 0.72;
 
-    group.position.x = desktopOffset + pointer.x * 0.2;
-    group.position.y = Math.sin(t * 1.4) * 0.07 + pointer.y * 0.18 - scrollRatio * 1.4;
+    group.position.x = offsetX + pointer.x * 0.2;
+    group.position.y = offsetY + Math.sin(t * 1.4) * 0.07 + pointer.y * 0.18 - scrollRatio * 1.4;
     group.scale.setScalar(Math.max(0.5, baseScale - scrollRatio * 0.22));
 
     group.rotation.y = -0.54 + Math.sin(t * 0.55) * 0.18 + pointer.x * 0.36;
